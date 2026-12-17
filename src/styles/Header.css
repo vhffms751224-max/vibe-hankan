@@ -1,0 +1,135 @@
+/* 무료 웹폰트: Noto Sans KR (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+/* 분위기: 가볍다 / 깔끔하다 / 알뜰하다 → 흰 배경, 얇은 선, 여백 넉넉히 */
+.header {
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- 위 작은 줄: 유틸 메뉴 ---------- */
+.header__inner--util {
+  justify-content: flex-end;
+  height: 32px;
+}
+
+.header__util-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 메뉴 사이 작은 세로선 */
+.header__util-list li + li::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 10px;
+  margin: 0 2px;
+  background-color: #dddddd;
+  vertical-align: middle;
+}
+
+.header__util-menu {
+  font-family: inherit;
+  font-size: 12px;
+  color: #888888;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.header__util-menu:hover {
+  color: #222222;
+}
+
+/* ---------- 메인 줄 ---------- */
+.header__inner--main {
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+}
+
+.header__logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #222222;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.header__nav {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  gap: 4px;
+}
+
+.header__menu {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333333;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header__menu:hover {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.header__icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #222222;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.header__icon:hover {
+  color: #000000;
+}
+
+/* 찜·장바구니 옆 작은 숫자 */
+.header__count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  color: #ffffff;
+  background-color: #222222;
+  border-radius: 8px;
+}
