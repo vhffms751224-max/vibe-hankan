@@ -1,0 +1,37 @@
+/* =========================================================
+   색과 글꼴 시안: 산뜻한 자취 마켓
+   사이트 전체의 색·글꼴은 여기 값만 바꾸면 한 번에 바뀐다.
+   ========================================================= */
+
+/* 무료 웹폰트 2개 (Google Fonts): 제목 Gothic A1 / 본문 Noto Sans KR */
+@import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+:root {
+  /* ---------- 시안 색 ---------- */
+  --color-primary: #176B5B;    /* 주 색: 로고, 버튼, 메뉴 강조 */
+  --color-secondary: #D9EFE6;  /* 보조 색: hero 배경, 얇은 선 */
+  --color-bg: #F8FAF7;         /* 배경 */
+  --color-text: #202C29;       /* 글자 */
+  --color-accent: #A94316;     /* 강조: 가격, 숫자 배지 */
+
+  /* ---------- 시안을 돕는 보조 값 ---------- */
+  --color-white: #FFFFFF;      /* 카드 바탕, 버튼 글자 */
+  --color-text-sub: #5B6763;   /* 설명·작은 메뉴처럼 흐린 글자 */
+
+  /* ---------- 시안 글꼴 ---------- */
+  --font-title: 'Gothic A1', sans-serif;    /* 제목 글꼴 */
+  --font-body: 'Noto Sans KR', sans-serif;  /* 본문 글꼴 */
+
+  /* ---------- 글자 크기 ---------- */
+  --text-xs: 12px;   /* 아주 작은 글씨 (관리자 링크) */
+  --text-sm: 15px;   /* 설명 한 줄 */
+  --text-md: 18px;   /* 작은 제목 */
+  --text-lg: 24px;   /* 섹션 제목 */
+
+  /* ---------- 간격 ---------- */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 56px;
+}

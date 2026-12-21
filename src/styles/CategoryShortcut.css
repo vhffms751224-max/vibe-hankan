@@ -1,0 +1,59 @@
+/* 분위기: 가볍다 / 깔끔하다 → 연한 원 + 단순한 아이콘 + 짧은 글자 */
+.category-shortcut {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+}
+
+.category-shortcut__list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.category-shortcut__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.category-shortcut__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.category-shortcut__item:hover .category-shortcut__circle {
+  transform: translateY(-3px);
+}
+
+.category-shortcut__name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* 휴대폰 화면 */
+@media (max-width: 600px) {
+  .category-shortcut__list {
+    gap: 20px;
+  }
+
+  .category-shortcut__circle {
+    width: 60px;
+    height: 60px;
+  }
+}

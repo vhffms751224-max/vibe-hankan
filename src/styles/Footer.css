@@ -1,0 +1,66 @@
+/* 분위기: 가볍다 / 깔끔하다 / 알뜰하다 → 연한 보조 색 바탕, 작은 글자, 3단 정리 */
+.footer {
+  font-family: var(--font-body);
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+}
+
+/* 넓은 화면: 3단 가로 */
+.footer__columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.footer__shop {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-title);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.footer__heading {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-title);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.footer__text {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-sub);
+}
+
+/* 맨 아래 오른쪽 작은 관리자 링크 */
+.footer__bottom {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+}
+
+.footer__admin {
+  font-size: var(--text-xs);
+  color: var(--color-text-sub);
+  text-decoration: none;
+}
+
+.footer__admin:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* 좁은 화면: 3단을 세로로 */
+@media (max-width: 600px) {
+  .footer__columns {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" preserveAspectRatio="xMidYMid slice">
+  <!-- 임시 hero 배경: 부드러운 색 면 + 단순한 도형, 글자 없음 (가볍다 / 깔끔하다 / 알뜰하다) -->
+  <rect width="1600" height="560" fill="#f6f4ef" />
+
+  <!-- 큰 색 면 -->
+  <circle cx="1320" cy="120" r="300" fill="#e3ece6" />
+  <circle cx="160" cy="560" r="220" fill="#f1e6d8" />
+  <rect x="980" y="300" width="460" height="300" rx="40" fill="#e9e4f0" />
+
+  <!-- 선반(한 칸) 느낌의 단순한 도형 -->
+  <rect x="1060" y="210" width="360" height="12" rx="6" fill="#d8d2c6" />
+  <rect x="1090" y="140" width="70" height="70" rx="14" fill="#cfe0d4" />
+  <circle cx="1220" cy="178" r="32" fill="#f3d9c4" />
+  <rect x="1280" y="120" width="44" height="90" rx="12" fill="#d9d3e8" />
+  <rect x="1340" y="160" width="60" height="50" rx="10" fill="#fbeec9" />
+
+  <rect x="1100" y="390" width="300" height="12" rx="6" fill="#d8d2c6" />
+  <circle cx="1150" cy="356" r="30" fill="#fbeec9" />
+  <rect x="1200" y="320" width="80" height="70" rx="14" fill="#cfe0d4" />
+  <rect x="1300" y="340" width="50" height="50" rx="25" fill="#f3d9c4" />
+
+  <!-- 작은 점 장식 -->
+  <circle cx="880" cy="90" r="10" fill="#e5d7c3" />
+  <circle cx="940" cy="470" r="14" fill="#dbe7df" />
+  <circle cx="1500" cy="470" r="8" fill="#e5d7c3" />
+  <circle cx="420" cy="80" r="8" fill="#dbe7df" />
+</svg>
