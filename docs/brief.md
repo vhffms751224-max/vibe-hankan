@@ -32,7 +32,7 @@
 | 정가 | price | 원 단위 숫자 |
 | 할인가 | salePrice | 없으면 비움(null) |
 | 재고 | stock | 0이면 품절 |
-| 이미지 | image | public/images 안의 파일 (사진이 없으면 temp 의 임시 그림) |
+| 이미지 | image | public/images/products 안의 파일 |
 | 설명 | desc | 한 줄 |
 | 신상품 | isNew | 예(true) / 아니오(false) |
 | 베스트 | isBest | 예(true) / 아니오(false) |

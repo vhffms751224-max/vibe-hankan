@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <!-- 임시 상품 그림: 연한 단색 배경 + 카테고리 아이콘 + 상품 이름 -->
-  <rect width="400" height="400" fill="#f6ebe0"/>
-  <rect x="145" y="115" width="90" height="105" rx="14" fill="none" stroke="#b9845a" stroke-width="8"/><path d="M235 140 h15 a20 20 0 0 1 0 40 h-15" fill="none" stroke="#b9845a" stroke-width="8"/><path d="M170 95 q-8 -12 0 -24 M200 95 q-8 -12 0 -24" fill="none" stroke="#b9845a" stroke-width="6" stroke-linecap="round"/>
-  <text x="200" y="320" text-anchor="middle" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#8a5f3c">미니 도마</text>
-</svg>

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <!-- 임시 상품 그림: 연한 단색 배경 + 카테고리 아이콘 + 상품 이름 -->
-  <rect width="400" height="400" fill="#ece6f3"/>
-  <g transform="rotate(-35 200 170)"><rect x="180" y="90" width="40" height="130" rx="6" fill="none" stroke="#8a74a8" stroke-width="8"/><path d="M180 220 L200 255 L220 220" fill="none" stroke="#8a74a8" stroke-width="8" stroke-linejoin="round"/><line x1="180" y1="115" x2="220" y2="115" stroke="#8a74a8" stroke-width="6"/></g>
-  <text x="200" y="320" text-anchor="middle" font-family="'Noto Sans KR', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#65528a">주간 플래너</text>
-</svg>

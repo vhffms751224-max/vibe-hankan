@@ -89,10 +89,45 @@
   color: var(--color-accent);
 }
 
+/* 할인 상품: 정가는 작고 흐리게(줄긋기), 할인가는 위의 큰 글자 그대로, 할인율은 옆에 */
+.product-card__price-original,
+.product-card__price-final,
+.product-card__price-rate {
+  white-space: nowrap;
+}
+
+.product-card__price-original {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-sub);
+}
+
+.product-card__price-rate {
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+}
+
 /* 태블릿·휴대폰 화면: 2열 */
 @media (max-width: 900px) {
   .product-list__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
+  }
+}
+
+/* 휴대폰: 좁은 card 에서도 할인 가격이 한 줄에 들어가게 */
+@media (max-width: 480px) {
+  .product-card__price {
+    margin-right: 0;
+    word-spacing: -2px;
+  }
+
+  .product-card__price-final {
+    font-size: 16px;
+  }
+
+  .product-card__price-original,
+  .product-card__price-rate {
+    font-size: 11px;
   }
 }
