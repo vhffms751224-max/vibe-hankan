@@ -4,10 +4,6 @@ import heroSlides from '../data/heroSlides.js'
 import { getProductsPath } from '../data/productTabs.js'
 import '../styles/HeroBanner.css'
 
-// tabId 가 없는 슬라이드의 버튼을 누르면 이동할 위치 이름.
-// 상품 목록 영역에 id="product-list" 가 붙어 있어 그곳으로 이동한다.
-export const PRODUCT_LIST_ID = 'product-list'
-
 // 슬라이드가 저절로 넘어가는 간격 (4초)
 const AUTO_PLAY_MS = 4000
 // 손가락을 이만큼(px) 이상 밀어야 넘어간다 (살짝 건드린 것은 무시)
@@ -66,14 +62,6 @@ function HeroBanner() {
     if (moved >= SWIPE_MIN_PX) goPrev()
   }
 
-  // tabId 가 없는 슬라이드(3번째): 메인의 상품 영역으로 내려간다.
-  const handleClick = () => {
-    const target = document.getElementById(PRODUCT_LIST_ID)
-    if (target) {
-      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
-    }
-  }
-
   return (
     <section
       className="hero"
@@ -101,24 +89,13 @@ function HeroBanner() {
             <div className="hero__inner">
               <h2 className="hero__title">{slide.title}</h2>
               <p className="hero__desc">{slide.desc}</p>
-              {slide.tabId ? (
-                <Link
-                  to={getProductsPath(slide.tabId)}
-                  className="hero__button"
-                  tabIndex={isActive ? 0 : -1}
-                >
-                  {slide.button}
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  className="hero__button"
-                  onClick={handleClick}
-                  tabIndex={isActive ? 0 : -1}
-                >
-                  {slide.button}
-                </button>
-              )}
+              <Link
+                to={getProductsPath(slide.tabId, slide.priceId)}
+                className="hero__button"
+                tabIndex={isActive ? 0 : -1}
+              >
+                {slide.button}
+              </Link>
             </div>
           </div>
         )

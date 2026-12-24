@@ -1,5 +1,5 @@
-// 실제 내는 가격: 할인가가 있으면 할인가, 없으면 정가
-const getFinalPrice = (product) => product.salePrice ?? product.price
+import { getFinalPrice } from './productPrices.js'
+
 // 할인율 (0 ~ 1). 할인이 없으면 0
 const getSaleRate = (product) => 1 - getFinalPrice(product) / product.price
 

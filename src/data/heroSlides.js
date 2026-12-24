@@ -1,5 +1,6 @@
 // hero 슬라이드 3장 (컨셉: 자취·1인 가구가 휴대폰으로 빠르게 골라 담는 생활잡화점)
-// tabId : 버튼을 누르면 열릴 상품 목록 tab (data/productTabs.js 의 id). 없으면 메인의 상품 영역으로 내려간다
+// tabId : 버튼을 누르면 열릴 상품 목록 tab (data/productTabs.js 의 id)
+// priceId : 함께 고를 가격대 (data/productPrices.js 의 id). 없으면 '전체'
 // image 는 public/images 안의 파일 경로 (앞에 / 없이 적는다)
 const heroSlides = [
   {
@@ -22,7 +23,9 @@ const heroSlides = [
     id: 3,
     title: '천 원이면 충분해요',
     desc: '떨어진 생활용품, 천 원짜리로 알뜰하게 채워요.',
-    button: '1,000원 코너 가기', // 이동할 곳은 나중에 정한다
+    button: '1,000원 코너 가기',
+    tabId: 'all',
+    priceId: '1000',
     image: 'images/hero/hero-3.png',
   },
 ]

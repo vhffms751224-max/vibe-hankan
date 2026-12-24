@@ -7,8 +7,9 @@ import '../styles/Header.css'
 // 유틸 메뉴는 아직 화면이 없어서 링크 대신 버튼으로 두고, 눌러도 이동하지 않는다.
 const utilMenus = ['로그인', '회원가입', '마이페이지', '고객센터']
 // 카테고리 메뉴는 상품 목록 화면의 tab 과 같은 목록이고, 누르면 그 tab 으로 이동한다.
-// '1,000원 코너'는 아직 화면이 없어서 눌러도 이동하지 않는다.
+// '1,000원 코너'는 상품 목록 화면의 tab '전체' + 가격대 '1,000원' 으로 이동한다.
 const THOUSAND_WON_MENU = '1,000원 코너'
+const THOUSAND_WON_PATH = getProductsPath('all', '1000')
 
 // 외부 아이콘 서비스 없이 직접 그린 간단한 SVG 아이콘
 function SearchIcon() {
@@ -127,9 +128,9 @@ function Header() {
               {tab.name}
             </Link>
           ))}
-          <button type="button" className="header__menu">
+          <Link to={THOUSAND_WON_PATH} className="header__menu">
             {THOUSAND_WON_MENU}
-          </button>
+          </Link>
         </nav>
 
         <div className="header__icons">
@@ -187,9 +188,9 @@ function Header() {
               {tab.name}
             </Link>
           ))}
-          <button type="button" className="header__drawer-menu" onClick={closeDrawer}>
+          <Link to={THOUSAND_WON_PATH} className="header__drawer-menu" onClick={closeDrawer}>
             {THOUSAND_WON_MENU}
-          </button>
+          </Link>
         </nav>
 
         {/* 아래: 유틸 메뉴 */}
