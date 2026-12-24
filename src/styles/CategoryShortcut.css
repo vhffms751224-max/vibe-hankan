@@ -15,6 +15,7 @@
 }
 
 .category-shortcut__item {
+  text-decoration: none;
   display: flex;
   flex-direction: column;
   align-items: center;

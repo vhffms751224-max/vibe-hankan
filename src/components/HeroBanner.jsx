@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import heroSlides from '../data/heroSlides.js'
+import { getProductsPath } from '../data/productTabs.js'
 import '../styles/HeroBanner.css'
 
-// 버튼을 누르면 이동할 위치 이름.
+// tabId 가 없는 슬라이드의 버튼을 누르면 이동할 위치 이름.
 // 상품 목록 영역에 id="product-list" 가 붙어 있어 그곳으로 이동한다.
 export const PRODUCT_LIST_ID = 'product-list'
 
@@ -64,7 +66,7 @@ function HeroBanner() {
     if (moved >= SWIPE_MIN_PX) goPrev()
   }
 
-  // 세 장 모두 상품 목록으로 이동한다.
+  // tabId 가 없는 슬라이드(3번째): 메인의 상품 영역으로 내려간다.
   const handleClick = () => {
     const target = document.getElementById(PRODUCT_LIST_ID)
     if (target) {
@@ -99,14 +101,24 @@ function HeroBanner() {
             <div className="hero__inner">
               <h2 className="hero__title">{slide.title}</h2>
               <p className="hero__desc">{slide.desc}</p>
-              <button
-                type="button"
-                className="hero__button"
-                onClick={handleClick}
-                tabIndex={isActive ? 0 : -1}
-              >
-                {slide.button}
-              </button>
+              {slide.tabId ? (
+                <Link
+                  to={getProductsPath(slide.tabId)}
+                  className="hero__button"
+                  tabIndex={isActive ? 0 : -1}
+                >
+                  {slide.button}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="hero__button"
+                  onClick={handleClick}
+                  tabIndex={isActive ? 0 : -1}
+                >
+                  {slide.button}
+                </button>
+              )}
             </div>
           </div>
         )

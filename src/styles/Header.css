@@ -86,6 +86,7 @@
 }
 
 .header__menu {
+  text-decoration: none;
   font-family: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -200,6 +201,7 @@
 }
 
 .header__drawer-menu {
+  text-decoration: none;
   font-family: inherit;
   font-size: 16px;
   font-weight: 500;

@@ -1,0 +1,30 @@
+/* 상품 목록 화면 — 너비와 여백은 메인의 상품 영역과 같게 */
+.products-page {
+  max-width: 1200px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  font-family: var(--font-body);
+}
+
+.products-page__title {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.products-page__count {
+  margin: var(--space-md) 0 var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-sub);
+}
+
+.products-page__empty {
+  margin: 0;
+  padding: var(--space-xl) 0;
+  font-size: var(--text-md);
+  text-align: center;
+  color: var(--color-text-sub);
+}

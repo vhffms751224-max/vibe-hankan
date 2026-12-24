@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import productTabs, { getProductsPath } from '../data/productTabs.js'
 import '../styles/Header.css'
 
 // docs/brief.md 7번 GNB 기준 메뉴
-// 아직 화면이 없어서 링크 대신 버튼으로 두고, 눌러도 이동하지 않는다.
+// 유틸 메뉴는 아직 화면이 없어서 링크 대신 버튼으로 두고, 눌러도 이동하지 않는다.
 const utilMenus = ['로그인', '회원가입', '마이페이지', '고객센터']
-const categoryMenus = ['전체', '수납', '주방', '욕실', '문구', '베스트', '신상품', '1,000원 코너']
+// 카테고리 메뉴는 상품 목록 화면의 tab 과 같은 목록이고, 누르면 그 tab 으로 이동한다.
+// '1,000원 코너'는 아직 화면이 없어서 눌러도 이동하지 않는다.
+const THOUSAND_WON_MENU = '1,000원 코너'
 
 // 외부 아이콘 서비스 없이 직접 그린 간단한 SVG 아이콘
 function SearchIcon() {
@@ -111,11 +115,14 @@ function Header() {
         <span className="header__logo">한칸살림</span>
 
         <nav className="header__nav" aria-label="카테고리 메뉴">
-          {categoryMenus.map((menu) => (
-            <button key={menu} type="button" className="header__menu">
-              {menu}
-            </button>
+          {productTabs.map((tab) => (
+            <Link key={tab.id} to={getProductsPath(tab.id)} className="header__menu">
+              {tab.name}
+            </Link>
           ))}
+          <button type="button" className="header__menu">
+            {THOUSAND_WON_MENU}
+          </button>
         </nav>
 
         <div className="header__icons">
@@ -160,13 +167,21 @@ function Header() {
           </button>
         </div>
 
-        {/* 위: 카테고리 메뉴 (아직 화면이 없어서 누르면 메뉴만 닫힌다) */}
+        {/* 위: 카테고리 메뉴 (누르면 메뉴가 닫히고 그 tab 으로 이동한다) */}
         <nav className="header__drawer-nav" aria-label="카테고리 메뉴">
-          {categoryMenus.map((menu) => (
-            <button key={menu} type="button" className="header__drawer-menu" onClick={closeDrawer}>
-              {menu}
-            </button>
+          {productTabs.map((tab) => (
+            <Link
+              key={tab.id}
+              to={getProductsPath(tab.id)}
+              className="header__drawer-menu"
+              onClick={closeDrawer}
+            >
+              {tab.name}
+            </Link>
           ))}
+          <button type="button" className="header__drawer-menu" onClick={closeDrawer}>
+            {THOUSAND_WON_MENU}
+          </button>
         </nav>
 
         {/* 아래: 유틸 메뉴 */}
