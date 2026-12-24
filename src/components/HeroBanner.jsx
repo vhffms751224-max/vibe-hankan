@@ -1,31 +1,135 @@
+import { useEffect, useRef, useState } from 'react'
+import heroSlides from '../data/heroSlides.js'
 import '../styles/HeroBanner.css'
 
 // 버튼을 누르면 이동할 위치 이름.
-// 다음에 만들 상품 목록 영역에 id="product-list" 를 붙이면 그곳으로 이동한다.
+// 상품 목록 영역에 id="product-list" 가 붙어 있어 그곳으로 이동한다.
 export const PRODUCT_LIST_ID = 'product-list'
 
-// 배포 주소(base)에서도 이미지가 보이도록 BASE_URL 을 앞에 붙인다.
-const heroImage = `${import.meta.env.BASE_URL}images/temp/hero-1.svg`
+// 슬라이드가 저절로 넘어가는 간격 (4초)
+const AUTO_PLAY_MS = 4000
+// 손가락을 이만큼(px) 이상 밀어야 넘어간다 (살짝 건드린 것은 무시)
+const SWIPE_MIN_PX = 50
+// 컴퓨터 설정의 '움직임 줄이기'
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+
+// '움직임 줄이기'가 켜져 있는지 알려 준다. 설정을 바꾸면 바로 따라 바뀐다.
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+  )
+
+  useEffect(() => {
+    const media = window.matchMedia(REDUCED_MOTION_QUERY)
+    const handleChange = () => setReduced(media.matches)
+    media.addEventListener('change', handleChange)
+    return () => media.removeEventListener('change', handleChange)
+  }, [])
+
+  return reduced
+}
 
 function HeroBanner() {
+  const [current, setCurrent] = useState(0)
+  const [isHovered, setIsHovered] = useState(false)
+  const reducedMotion = useReducedMotion()
+  const touchStartX = useRef(null)
+  const total = heroSlides.length
+
+  const goTo = (index) => setCurrent((index + total) % total)
+  const goPrev = () => goTo(current - 1)
+  const goNext = () => goTo(current + 1)
+
+  // 4초마다 다음 장으로.
+  // 마우스를 올려 두었거나 '움직임 줄이기'가 켜져 있으면 멈춘다.
+  // 장이 바뀌면 그때부터 다시 4초를 센다.
+  useEffect(() => {
+    if (isHovered || reducedMotion) return undefined
+    const timer = setTimeout(() => {
+      setCurrent((current + 1) % total)
+    }, AUTO_PLAY_MS)
+    return () => clearTimeout(timer)
+  }, [current, total, isHovered, reducedMotion])
+
+  // 휴대폰 swipe: 손가락을 왼쪽으로 밀면 다음 장, 오른쪽으로 밀면 이전 장
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0].clientX
+  }
+
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current === null) return
+    const moved = event.changedTouches[0].clientX - touchStartX.current
+    touchStartX.current = null
+    if (moved <= -SWIPE_MIN_PX) goNext()
+    if (moved >= SWIPE_MIN_PX) goPrev()
+  }
+
+  // 세 장 모두 상품 목록으로 이동한다.
   const handleClick = () => {
     const target = document.getElementById(PRODUCT_LIST_ID)
-    // 아직 목록이 없으면 아무 일도 하지 않는다.
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' })
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' })
     }
   }
 
   return (
-    <section className="hero" style={{ backgroundImage: `url(${heroImage})` }}>
-      <div className="hero__inner">
-        <h2 className="hero__title">천 원부터 채우는 내 방</h2>
-        <p className="hero__desc">
-          자취·1인 가구를 위한 1,000~5,000원 생활잡화, 퇴근길에 빠르게 골라 담아요.
-        </p>
-        <button type="button" className="hero__button" onClick={handleClick}>
-          상품 보러 가기
-        </button>
+    <section
+      className="hero"
+      aria-roledescription="carousel"
+      aria-label="메인 배너"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      {heroSlides.map((slide, index) => {
+        // 배포 주소(base)에서도 이미지가 보이도록 BASE_URL 을 앞에 붙인다.
+        const imageSrc = `${import.meta.env.BASE_URL}${slide.image}`
+        const isActive = index === current
+
+        return (
+          <div
+            key={slide.id}
+            className={`hero__slide${isActive ? ' hero__slide--active' : ''}`}
+            aria-roledescription="slide"
+            aria-label={`${index + 1} / ${total}`}
+            aria-hidden={!isActive}
+          >
+            <img className="hero__bg" src={imageSrc} alt="" />
+            <div className="hero__inner">
+              <h2 className="hero__title">{slide.title}</h2>
+              <p className="hero__desc">{slide.desc}</p>
+              <button
+                type="button"
+                className="hero__button"
+                onClick={handleClick}
+                tabIndex={isActive ? 0 : -1}
+              >
+                {slide.button}
+              </button>
+            </div>
+          </div>
+        )
+      })}
+
+      <button type="button" className="hero__arrow hero__arrow--prev" onClick={goPrev} aria-label="이전 배너">
+        ‹
+      </button>
+      <button type="button" className="hero__arrow hero__arrow--next" onClick={goNext} aria-label="다음 배너">
+        ›
+      </button>
+
+      <div className="hero__dots">
+        {heroSlides.map((slide, index) => (
+          <button
+            key={slide.id}
+            type="button"
+            className={`hero__dot${index === current ? ' hero__dot--active' : ''}`}
+            onClick={() => goTo(index)}
+            aria-label={`${index + 1}번째 배너 보기`}
+            aria-current={index === current}
+          />
+        ))}
       </div>
     </section>
   )

@@ -1,13 +1,49 @@
-/* 분위기: 가볍다 / 깔끔하다 / 알뜰하다 → 부드러운 배경, 큰 여백, 단정한 버튼 */
+/* 분위기: 가볍다 / 깔끔하다 / 알뜰하다 → 큰 여백, 단정한 버튼 */
+/* 색·글꼴은 모두 theme.css 변수로 쓴다 */
 .hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
   font-family: var(--font-body);
-  background-color: var(--color-secondary);
-  background-size: cover;
-  background-position: center right;
-  background-repeat: no-repeat;
+  background-color: var(--color-text);
+}
+
+/* 슬라이드 3장을 같은 자리에 겹쳐 두고, 지금 장만 보이게 한다 (fade 0.6초) */
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.hero__slide--active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 배경 사진: 비율이 달라도 찌그러지지 않게 cover */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 글자가 사진 위에서도 잘 읽히도록 어두운 덮개(overlay)를 깐다 */
+.hero__slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--color-overlay);
 }
 
 .hero__inner {
+  position: relative;
+  z-index: 2;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -23,7 +59,7 @@
   margin: 0;
   font-size: 44px;
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-white);
   letter-spacing: -1px;
   line-height: 1.3;
 }
@@ -32,7 +68,7 @@
   margin: 16px 0 32px;
   max-width: 480px;
   font-size: 17px;
-  color: var(--color-text-sub);
+  color: var(--color-white);
   line-height: 1.6;
 }
 
@@ -41,7 +77,7 @@
   font-size: 16px;
   font-weight: 500;
   color: var(--color-white);
-  background-color: var(--color-text);
+  background-color: var(--color-primary);
   border: none;
   border-radius: 24px;
   padding: 12px 28px;
@@ -52,12 +88,92 @@
   background-color: var(--color-accent);
 }
 
-/* 휴대폰 화면 */
-@media (max-width: 600px) {
-  .hero__inner {
-    min-height: 320px;
+/* 양쪽 prev / next 버튼 */
+.hero__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-size: 28px;
+  line-height: 1;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.hero__arrow:hover {
+  opacity: 1;
+}
+
+.hero__arrow--prev {
+  left: 16px;
+}
+
+.hero__arrow--next {
+  right: 16px;
+}
+
+/* 아래 가운데 점 indicator */
+.hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.hero__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--color-white);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: width 0.3s, opacity 0.3s;
+}
+
+.hero__dot--active {
+  width: 24px;
+  opacity: 1;
+}
+
+/* 컴퓨터 설정에서 '움직임 줄이기'를 켠 사람: 장 전환·점 움직임 효과를 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide,
+  .hero__dot {
+    transition: none;
+  }
+}
+
+/* 휴대폰 (767px 이하): prev / next 버튼을 숨기고 swipe 로 넘긴다 */
+@media (max-width: 767px) {
+  .hero__arrow {
+    display: none;
   }
 
+  /* 배너를 조금 높여서 사진이 화면을 꽉 채우도록 크게 확대한다 */
+  .hero,
+  .hero__inner {
+    min-height: 440px;
+  }
+
+  /* 사진 속 물건(선반·책상)이 오른쪽에 있어서, 오른쪽 기준으로 잘라 물건이 크게 보이게 한다 */
+  .hero__bg {
+    object-position: 85% center;
+  }
+}
+
+/* 작은 휴대폰 화면: 글자 크기 */
+@media (max-width: 600px) {
   .hero__title {
     font-size: 30px;
   }

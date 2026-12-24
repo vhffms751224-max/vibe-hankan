@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import '../styles/Header.css'
 
 // docs/brief.md 7번 GNB 기준 메뉴
@@ -46,9 +47,50 @@ function CartIcon() {
   )
 }
 
-function Header() {
+function MenuIcon() {
   return (
-    <header className="header">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function Header() {
+  // 스크롤을 조금이라도 내렸는지 (내렸으면 아래쪽 그림자)
+  const [isScrolled, setIsScrolled] = useState(false)
+  // 휴대폰 메뉴(drawer)가 열렸는지
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // drawer 가 열려 있는 동안 뒤 화면이 스크롤되지 않게 한다
+  useEffect(() => {
+    document.body.style.overflow = isDrawerOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isDrawerOpen])
+
+  const openDrawer = () => setIsDrawerOpen(true)
+  const closeDrawer = () => setIsDrawerOpen(false)
+
+  return (
+    <header className={isScrolled ? 'header header--scrolled' : 'header'}>
       {/* 위 작은 줄: 유틸 메뉴 */}
       <div className="header__util">
         <div className="header__inner header__inner--util">
@@ -88,8 +130,56 @@ function Header() {
             <CartIcon />
             <span className="header__count">0</span>
           </button>
+          {/* 휴대폰(767px 이하)에서만 보이는 햄버거 버튼 */}
+          <button
+            type="button"
+            className="header__icon header__hamburger"
+            aria-label="메뉴 열기"
+            aria-expanded={isDrawerOpen}
+            onClick={openDrawer}
+          >
+            <MenuIcon />
+          </button>
         </div>
       </div>
+
+      {/* 휴대폰 메뉴: 뒤 배경을 누르면 닫힌다 */}
+      <div
+        className={isDrawerOpen ? 'header__backdrop is-open' : 'header__backdrop'}
+        onClick={closeDrawer}
+        aria-hidden="true"
+      />
+      <aside
+        className={isDrawerOpen ? 'header__drawer is-open' : 'header__drawer'}
+        aria-label="전체 메뉴"
+        aria-hidden={!isDrawerOpen}
+      >
+        <div className="header__drawer-top">
+          <button type="button" className="header__icon" aria-label="메뉴 닫기" onClick={closeDrawer}>
+            <CloseIcon />
+          </button>
+        </div>
+
+        {/* 위: 카테고리 메뉴 (아직 화면이 없어서 누르면 메뉴만 닫힌다) */}
+        <nav className="header__drawer-nav" aria-label="카테고리 메뉴">
+          {categoryMenus.map((menu) => (
+            <button key={menu} type="button" className="header__drawer-menu" onClick={closeDrawer}>
+              {menu}
+            </button>
+          ))}
+        </nav>
+
+        {/* 아래: 유틸 메뉴 */}
+        <ul className="header__drawer-util">
+          {utilMenus.map((menu) => (
+            <li key={menu}>
+              <button type="button" className="header__util-menu" onClick={closeDrawer}>
+                {menu}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </header>
   )
 }

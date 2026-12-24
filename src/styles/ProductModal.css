@@ -1,0 +1,188 @@
+/* 상품 상세 modal — 색·글꼴은 모두 theme.css 변수로 쓴다 */
+
+/* 화면 전체를 덮는 어두운 배경 */
+.product-modal__overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--color-overlay);
+  font-family: var(--font-body);
+}
+
+/* 가운데 떠 있는 창 */
+.product-modal {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--color-white);
+}
+
+/* 내용 영역: 길면 이 안에서만 스크롤 */
+.product-modal__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* X 버튼: 내용이 스크롤돼도 오른쪽 위에 고정 */
+.product-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.product-modal__close:hover {
+  background-color: var(--color-secondary);
+}
+
+.product-modal__close:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 큰 이미지 + 귀퉁이 뱃지 */
+.product-modal__image-wrap {
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+.product-modal__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.product-modal__badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.product-modal__badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.5px;
+}
+
+.product-modal__badge--new {
+  background-color: var(--color-primary);
+}
+
+.product-modal__badge--best {
+  background-color: var(--color-accent);
+}
+
+.product-modal__badge--soldout {
+  background-color: var(--color-text-sub);
+}
+
+/* 글 정보 */
+.product-modal__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.product-modal__category {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.product-modal__name {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-title);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.product-modal__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+/* 정가: 할인가가 있으면 줄을 긋고 작게 */
+.product-modal__price-original {
+  font-size: var(--text-sm);
+  color: var(--color-text-sub);
+}
+
+/* 실제 내는 가격: 크게 */
+.product-modal__price-final {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.product-modal__desc {
+  margin: 0 0 var(--space-md);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.product-modal__stock {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-sub);
+}
+
+.product-modal__stock--soldout {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* 휴대폰 (767px 이하): 화면 폭에 맞추고, 이미지 위·글 아래로 쌓는다 */
+@media (max-width: 767px) {
+  .product-modal__overlay {
+    padding: var(--space-sm);
+  }
+
+  .product-modal {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+  }
+
+  .product-modal__body {
+    grid-template-columns: 1fr;
+  }
+
+  .product-modal__info {
+    padding: var(--space-md) var(--space-sm);
+  }
+}
