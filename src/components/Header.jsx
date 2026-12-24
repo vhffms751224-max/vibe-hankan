@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import productTabs, { getProductsPath } from '../data/productTabs.js'
 import '../styles/Header.css'
 
@@ -68,6 +68,10 @@ function CloseIcon() {
 }
 
 function Header() {
+  // 검색 아이콘이 갈 곳: 이미 상품 목록이면 고른 tab 그대로, 아니면 '전체'
+  const { pathname, search } = useLocation()
+  const searchPath = pathname === '/products' ? { pathname, search } : '/products'
+
   // 스크롤을 조금이라도 내렸는지 (내렸으면 아래쪽 그림자)
   const [isScrolled, setIsScrolled] = useState(false)
   // 휴대폰 메뉴(drawer)가 열렸는지
@@ -112,7 +116,10 @@ function Header() {
 
       {/* 메인 줄: 로고 / 카테고리 메뉴 / 아이콘 */}
       <div className="header__inner header__inner--main">
-        <span className="header__logo">한칸살림</span>
+        {/* 로고: 메인으로 이동. 이미 메인이면 맨 위로 올라간다 */}
+        <Link to="/" className="header__logo" onClick={() => window.scrollTo(0, 0)}>
+          한칸살림
+        </Link>
 
         <nav className="header__nav" aria-label="카테고리 메뉴">
           {productTabs.map((tab) => (
@@ -126,9 +133,10 @@ function Header() {
         </nav>
 
         <div className="header__icons">
-          <button type="button" className="header__icon" aria-label="검색">
+          {/* focusSearch: 상품 목록 화면의 검색창에 바로 초점을 준다 */}
+          <Link to={searchPath} state={{ focusSearch: true }} className="header__icon" aria-label="검색">
             <SearchIcon />
-          </button>
+          </Link>
           <button type="button" className="header__icon" aria-label="찜 0개">
             <HeartIcon />
             <span className="header__count">0</span>

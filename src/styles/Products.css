@@ -15,10 +15,42 @@
   color: var(--color-text);
 }
 
+/* tab 아래 한 줄: 왼쪽 결과 개수, 오른쪽 정렬 */
+.products-page__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 var(--space-xs);
+}
+
+.products-page__sort {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 var(--space-xs);
+  border: 1px solid var(--color-secondary);
+  border-radius: 8px;
+  background-color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.products-page__sort:hover {
+  border-color: var(--color-primary);
+}
+
+.products-page__sort:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
 .products-page__count {
-  margin: var(--space-md) 0 var(--space-sm);
+  margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-sub);
+  overflow-wrap: anywhere; /* 긴 검색어도 화면을 넘지 않게 */
 }
 
 .products-page__empty {

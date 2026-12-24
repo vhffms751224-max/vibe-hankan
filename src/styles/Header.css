@@ -70,6 +70,7 @@
 }
 
 .header__logo {
+  text-decoration: none;
   font-family: var(--font-title);
   color: var(--color-primary);
   font-size: 24px;
