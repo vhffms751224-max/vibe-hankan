@@ -231,8 +231,8 @@
   padding-right: var(--space-sm);
 }
 
-/* ---------- 휴대폰 (767px 이하) ---------- */
-@media (max-width: 767px) {
+/* ---------- 태블릿·휴대폰 (900px 이하): 메뉴가 한 줄에 다 안 들어가서 햄버거 메뉴로 ---------- */
+@media (max-width: 900px) {
   /* 유틸 메뉴 줄이 없으므로 맨 위에 바로 붙인다 */
   .header {
     top: 0;
@@ -243,15 +243,18 @@
     display: none;
   }
 
+  .header__hamburger {
+    display: flex;
+  }
+}
+
+/* ---------- 휴대폰 (767px 이하) ---------- */
+@media (max-width: 767px) {
   .header__inner--main {
     padding: 0 var(--space-sm);
   }
 
   .header__icons {
     gap: 4px;
-  }
-
-  .header__hamburger {
-    display: flex;
   }
 }

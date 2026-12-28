@@ -149,7 +149,7 @@ function Header() {
             <CartIcon />
             <span className="header__count">0</span>
           </button>
-          {/* 휴대폰(767px 이하)에서만 보이는 햄버거 버튼 */}
+          {/* 태블릿·휴대폰(900px 이하)에서만 보이는 햄버거 버튼 */}
           <button
             type="button"
             className="header__icon header__hamburger"

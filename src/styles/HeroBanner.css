@@ -156,12 +156,29 @@
   }
 }
 
-/* 휴대폰 (767px 이하): prev / next 버튼을 숨기고 swipe 로 넘긴다 */
-@media (max-width: 767px) {
+/* 작은 노트북 (1320px 이하): 왼쪽 버튼이 글자를 가리지 않게 두 버튼을 오른쪽 아래로 모은다 */
+@media (max-width: 1320px) {
+  .hero__arrow {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .hero__arrow--prev {
+    left: auto;
+    right: 68px;
+  }
+}
+
+/* 태블릿·휴대폰 (900px 이하): prev / next 버튼을 숨기고 swipe 로 넘긴다 */
+@media (max-width: 900px) {
   .hero__arrow {
     display: none;
   }
+}
 
+/* 휴대폰 (767px 이하) */
+@media (max-width: 767px) {
   /* 배너를 조금 높여서 사진이 화면을 꽉 채우도록 크게 확대한다 */
   .hero,
   .hero__inner {
