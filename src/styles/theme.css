@@ -3,8 +3,8 @@
    사이트 전체의 색·글꼴은 여기 값만 바꾸면 한 번에 바뀐다.
    ========================================================= */
 
-/* 무료 웹폰트 2개 (Google Fonts): 제목 Gothic A1 / 본문 Noto Sans KR */
-@import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+/* 무료 웹폰트 3개 (Google Fonts): 제목 고운바탕(바탕체) / 본문 Noto Sans KR(고딕) / 포인트 나눔손글씨 펜(필기체) */
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
 :root {
   /* ---------- 시안 색 ---------- */
@@ -20,8 +20,9 @@
   --color-overlay: rgba(32, 44, 41, 0.55); /* 사진 위 글자를 읽히게 하는 어두운 덮개 (글자 색 #202C29 기반) */
 
   /* ---------- 시안 글꼴 ---------- */
-  --font-title: 'Gothic A1', sans-serif;    /* 제목 글꼴 */
-  --font-body: 'Noto Sans KR', sans-serif;  /* 본문 글꼴 */
+  --font-title: 'Gowun Batang', serif;        /* 제목 글꼴: 로고, 큰 제목 (바탕체) */
+  --font-body: 'Noto Sans KR', sans-serif;    /* 본문 글꼴: 메뉴, 상품명, 가격, 버튼 (고딕) */
+  --font-hand: 'Nanum Pen Script', cursive;   /* 포인트 글꼴: hero 설명, 띠배너 (필기체) */
 
   /* ---------- 글자 크기 ---------- */
   --text-xs: 12px;   /* 아주 작은 글씨 (관리자 링크) */

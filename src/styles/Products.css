@@ -3,7 +3,7 @@
   max-width: 1200px;
   min-height: 60vh;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-md);
+  padding: 32px var(--space-md) var(--space-xl); /* 위는 좁게: 상품이 빨리 보이도록 */
   font-family: var(--font-body);
 }
 
@@ -101,6 +101,10 @@
 }
 
 @media (max-width: 767px) {
+  .products-page {
+    padding-top: var(--space-md);
+  }
+
   .products-page__filters {
     flex-direction: column;
     align-items: stretch;

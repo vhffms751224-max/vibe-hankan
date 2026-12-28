@@ -11,8 +11,9 @@
 /* 항상 한 줄. 자리가 모자라면 말줄임표(…)로 자른다 */
 .top-banner__text {
   margin: 0;
-  font-size: 14px;
-  font-weight: 500;
+  font-family: var(--font-hand);
+  font-size: 22px; /* 필기체는 같은 크기라도 작아 보여서 크게 */
+  font-weight: 400;
   line-height: 40px;
   text-align: center;
   white-space: nowrap;

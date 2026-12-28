@@ -18,10 +18,10 @@
   color: var(--color-text);
 }
 
-/* 넓은 화면 3열 */
+/* 넓은 화면 4열 */
 .product-list__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
 
@@ -110,6 +110,13 @@
 .product-card__price-rate {
   font-size: var(--text-sm);
   color: var(--color-primary);
+}
+
+/* 중간 화면(작은 노트북 등): 3열 */
+@media (max-width: 1100px) {
+  .product-list__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 /* 태블릿·휴대폰 화면: 2열 */

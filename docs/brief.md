@@ -48,5 +48,6 @@
 | 배경 | #F8FAF7 |
 | 글자 | #202C29 |
 | 강조 | #A94316 |
-| 제목 글꼴 | Gothic A1 |
+| 제목 글꼴 | Gowun Batang (고운바탕) |
 | 본문 글꼴 | Noto Sans KR |
+| 포인트 글꼴 (hero 설명, 띠배너) | Nanum Pen Script (나눔손글씨 펜) |
