@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import productTabs, { getProductsPath } from '../data/productTabs.js'
+import { useWishlist } from './useWishlist.js'
 import '../styles/Header.css'
 
 // docs/brief.md 7번 GNB 기준 메뉴
@@ -69,6 +70,8 @@ function CloseIcon() {
 }
 
 function Header() {
+  // 찜한 상품 목록 (하트 아이콘 옆 숫자)
+  const { wishIds } = useWishlist()
   // 검색 아이콘이 갈 곳: 이미 상품 목록이면 고른 tab 그대로, 아니면 '전체'
   const { pathname, search } = useLocation()
   const searchPath = pathname === '/products' ? { pathname, search } : '/products'
@@ -138,9 +141,9 @@ function Header() {
           <Link to={searchPath} state={{ focusSearch: true }} className="header__icon" aria-label="검색">
             <SearchIcon />
           </Link>
-          <button type="button" className="header__icon" aria-label="찜 0개">
+          <button type="button" className="header__icon" aria-label={`찜 ${wishIds.length}개`}>
             <HeartIcon />
-            <span className="header__count">0</span>
+            <span className="header__count">{wishIds.length}</span>
           </button>
           <button type="button" className="header__icon" aria-label="장바구니 0개">
             <CartIcon />

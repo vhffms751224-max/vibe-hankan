@@ -1,0 +1,42 @@
+/* GNB 위 띠배너. 고정(sticky)하지 않아서 스크롤하면 위로 올라가고 GNB 만 남는다 */
+.top-banner {
+  position: relative;
+  /* 양옆 여백은 X 버튼 자리. 똑같이 비워서 글자가 가운데에 온다 */
+  padding: 0 48px;
+  font-family: var(--font-body);
+  color: var(--color-white);
+  background-color: var(--color-accent);
+}
+
+/* 항상 한 줄. 자리가 모자라면 말줄임표(…)로 자른다 */
+.top-banner__text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 40px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-banner__close {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.top-banner__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}

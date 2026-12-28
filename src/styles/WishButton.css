@@ -1,0 +1,43 @@
+/* 상품 card 이미지 오른쪽 아래의 찜(하트) 버튼 */
+.wish-button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  /* card 전체를 덮는 상품명 버튼보다 위에 있어야 하트가 눌린다 */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.wish-button:hover {
+  border-color: var(--color-accent);
+}
+
+.wish-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 찜한 상태: 꽉 찬 하트 */
+.wish-button.is-wished {
+  color: var(--color-accent);
+}
+
+/* 휴대폰: 좁은 card 에서 이미지를 덜 가리게 조금 작게 */
+@media (max-width: 480px) {
+  .wish-button {
+    right: 6px;
+    bottom: 6px;
+    width: 36px;
+    height: 36px;
+  }
+}

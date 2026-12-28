@@ -68,6 +68,11 @@
   outline: none;
 }
 
+/* 찜 버튼을 이미지 오른쪽 아래에 놓기 위한 기준 */
+.product-card__image-wrap {
+  position: relative;
+}
+
 .product-card__image {
   display: block;
   width: 100%;
